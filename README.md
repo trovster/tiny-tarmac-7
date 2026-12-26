@@ -1,6 +1,6 @@
-![Tiny Tarmac 7: Harbour](public/assets/img/og-image.jpg)
+![Tiny Tarmac: The Harbour](public/assets/img/og-image.jpg)
 
-# Tiny Tarmac 7
+# Tiny Tarmac: The Harbour
 
 > **Low tide, high speed.**
 
@@ -20,4 +20,4 @@ npm run build
 npm run artwork      # icons, logo, social card and launch images: see docs/artwork.md
 ```
 
-TypeScript and Vite. When the game is built it will use three.js, as the others do; copy the engine from [Tiny Tarmac 3](https://github.com/trovster/tiny-tarmac-3).
+TypeScript and Vite. When the game is built it will use three.js, as the others do; copy the engine from [Tiny Tarmac: At the Airport](https://github.com/trovster/tiny-tarmac-airport).
