@@ -1,4 +1,7 @@
-const BAGS = `<g transform="rotate(-5 80 100)"><rect x="14" y="76" width="60" height="42" rx="5" fill="#9fd0d8"/><path stroke-width="4" d="M22 90h44M22 104h44"/><path fill="#e5772e" stroke-width="3" d="M28 97q12-14 26 0q-14 14-26 0zM54 97l10-8v16z"/><rect x="78" y="78" width="60" height="42" rx="5" fill="#8fc4cf"/><path stroke-width="4" d="M86 92h44M86 106h44"/><path fill="#e5772e" stroke-width="3" d="M92 99q12-14 26 0q-14 14-26 0zM118 99l10-8v16z"/><rect x="34" y="24" width="60" height="42" rx="5" fill="#9fd0d8"/><path stroke-width="4" d="M42 38h44M42 52h44"/><path fill="#e5772e" stroke-width="3" d="M48 45q12-14 26 0q-14 14-26 0zM74 45l10-8v16z"/><circle cx="132" cy="38" r="22" fill="#e5372e"/><path fill="#fff" stroke="none" d="M110 38h44v10h-44z"/></g>`
+/** A crate of fish with its top left corner at (x, y). */
+const crate = (x: number, y: number, colour: string) => `<g transform="translate(${x} ${y})"><rect width="48" height="41" rx="4" fill="${colour}"/><path stroke-width="4" d="M7 10h34M7 30h34"/><path fill="#e5772e" stroke-width="3" d="M31 20l10-8v16z"/><path fill="#e5772e" stroke-width="3" d="M7 20q13-15 26 0q-13 15-26 0z"/></g>`
+/** The truck's load: three rows of crates, lined up. */
+const BAGS = [[18, -5], [66, -5], [4, 36], [52, 36], [100, 36], [4, 77], [52, 77], [100, 77]].map(([x, y], i) => crate(x, y, i % 2 ? '#8fc4cf' : '#9fd0d8')).join('')
 const FONT = 'font-family="Barlow, sans-serif" font-weight="900" font-style="italic"'
 /** The truck seen from the side, about 250 × 175, wheels on y = 175. */
 const truck = (load: string) => `
@@ -11,11 +14,11 @@ const truck = (load: string) => `
   </g>`
 const GLYPH = `x="912" y="196" text-anchor="middle" ${FONT} font-size="150" stroke-linejoin="round"`
 /** The 7, and the white border that goes behind it. */
-const THREE = `<text ${GLYPH} fill="#5fd4e8" stroke="#12303f" stroke-width="16" paint-order="stroke">7</text>`
+const THREE = `<text ${GLYPH} fill="#ffbe3d" stroke="#12303f" stroke-width="16" paint-order="stroke">7</text>`
 const BORDER = `<text ${GLYPH} fill="#fff" stroke="#fff" stroke-width="50">7</text>`
-/** The app icons: the truck carrying the 3, about 250 × 196, from y = -20: the truck is where Tiny Tarmac's icon has it. */
-export const ICON = truck(`<g transform="translate(-722 -75) scale(.88)">${BORDER}${THREE}</g>`)
-/** The title lockup: road-sign slabs, the truck, and a yellow 3. All but the 3, the suitcases and the tagline is where Tiny Tarmac's logo has it. */
+/** The app icons: the truck carrying the 7, about 250 × 196, from y = -20: the truck is where Tiny Tarmac's icon has it. */
+export const ICON = truck(`<g transform="translate(-722 -75) scale(.88)">${BORDER}${THREE.replace('#12303f', '#26272d')}</g>`)
+/** The title lockup: road-sign slabs, the truck, and the 7. All but the 7, the truck's load and the tagline is where Tiny Tarmac's logo has it. */
 export const LOGO = `<svg class="logo-art" viewBox="0 -20 1000 540" role="img" aria-label="Tiny Tarmac 7">
   <g transform="rotate(-3 500 250)">
     <g fill="#fff" stroke="#fff" stroke-width="34" stroke-linejoin="round"><path d="M78 66h432l-22 146H56zM52 200h922l-34 224H18z"/><g transform="translate(560 27)"><path d="M2 40 30-12h70l54 50 50-2 46 66v60H4z"/></g>${BORDER}</g>

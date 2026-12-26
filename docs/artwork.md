@@ -1,6 +1,6 @@
 # Tiny Tarmac 7 artwork
 
-The tagline is **Low tide, high speed.** and the brand background is `#12303f` (the page, splash, theme colour and icons).
+The tagline is **Low tide, high speed.** and the brand background is `#12303f` (the page, splash and theme colour). The icons are on `#26272d`, as in every Tiny Tarmac: only the number changes.
 
 ```sh
 npm run artwork      # needs Chrome or Playwright's headless Chromium (CHROME_BIN to point elsewhere), and Pillow for the launch images
