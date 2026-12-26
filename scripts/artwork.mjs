@@ -64,25 +64,28 @@ await run('document.fonts.ready.then(() => document.fonts.size)')
 await sleep(200)
 await shot('ui/logo.webp', 'webp', 90)
 
-// 3. Social card: the title screen without its buttons, with suitcases going up the belt into the airliner.
+// 3. Social card: the title screen without its buttons, with the last crate coming off a trawler.
 await open(URL_, 1200, 630)
 await run(`new Promise((res, rej) => {
   const t0 = Date.now()
   const tick = () => window.game && !document.getElementById('splash') ? res() : Date.now() - t0 > 60000 ? rej(new Error('game did not load')) : setTimeout(tick, 150)
   tick()
 })`)
-await run(`(() => {
-  document.querySelectorAll('.levels, .keys, .tools').forEach(el => { el.style.display = 'none' })
+await run(`(async () => {
+  game.start(0)
+  await new Promise(r => setTimeout(r, 400)) // the painted names
   game.renderer.setAnimationLoop(null)
   game.ratio = 2; game.resize() // twice the size, for smooth edges
   let now = performance.now(); performance.now = () => now
-  const s = game.run, v = s.vehicle, STEP = 1 / 120
-  for (let t = 0; !s.busy && t < 200; t += STEP) s.step(STEP, game.bot.input(STEP)) // the bot fetches all five
-  s.events = []; game.shown = s.onboard
+  const s = game.run, v = s.vehicle
+  s.traffic.movers.length = 0
+  v.reset(160, 139.6, Math.PI / 2 + 0.12) // beside Net Profit
   const frames = n => { for (let i = 0; i < n; i++) { now += 1000 / 60; game.frame() } }
-  frames(150); game.boxes(4); frames(1) // there are never this many, but it shows what the truck is for
-  game.view.update(v, v.position, 0, 0, true)
-  game.view.height = 41; game.view.update(v, { x: 67, z: 79.5 }, 0, 0.21); game.draw()
+  frames(170); game.boxes(5); frames(1)
+  document.body.dataset.screen = 'title'
+  document.querySelectorAll('.levels, .keys, .tools, .hud, .touch-controls').forEach(el => { el.style.display = 'none' })
+  game.pointers.root.visible = false
+  game.view.height = 38; game.view.update(v, { x: 160.5, z: 144 }, 0, 0.22); game.draw()
 })()`)
 await sleep(300)
 await shot('img/og-image.jpg', 'jpeg', 88)
