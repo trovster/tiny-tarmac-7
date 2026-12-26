@@ -1,7 +1,7 @@
 /** A crate of fish with its top left corner at (x, y). */
 const crate = (x: number, y: number, colour: string) => `<g transform="translate(${x} ${y})"><rect width="48" height="41" rx="4" fill="${colour}"/><path stroke-width="4" d="M7 10h34M7 30h34"/><path fill="#e5772e" stroke-width="3" d="M31 20l10-8v16z"/><path fill="#e5772e" stroke-width="3" d="M7 20q13-15 26 0q-13 15-26 0z"/></g>`
 /** The truck's load: three rows of crates, lined up. */
-const BAGS = [[18, -5], [66, -5], [4, 36], [52, 36], [100, 36], [4, 77], [52, 77], [100, 77]].map(([x, y], i) => crate(x, y, i % 2 ? '#8fc4cf' : '#9fd0d8')).join('')
+const CRATES = [[18, -5], [66, -5], [4, 36], [52, 36], [100, 36], [4, 77], [52, 77], [100, 77]].map(([x, y], i) => crate(x, y, i % 2 ? '#8fc4cf' : '#9fd0d8')).join('')
 const FONT = 'font-family="Barlow, sans-serif" font-weight="900" font-style="italic"'
 /** The truck seen from the side, about 250 × 175, wheels on y = 175. */
 const truck = (load: string) => `
@@ -13,7 +13,7 @@ const truck = (load: string) => `
     <circle cx="48" cy="148" r="24" fill="#2f3138"/><circle cx="196" cy="148" r="24" fill="#2f3138"/><circle cx="48" cy="148" r="8" fill="#f3ead6"/><circle cx="196" cy="148" r="8" fill="#f3ead6"/>
   </g>`
 /** The app icons: the loaded truck, about 250 × 196, from y = -20: the truck is where Tiny Tarmac's icon has it, and a tall load goes over the top. */
-export const ICON = truck(BAGS)
+export const ICON = truck(CRATES)
 /** The title lockup: road-sign slabs and the truck. All but its load and the tagline is where Tiny Tarmac's logo has it. */
 export const LOGO = `<svg class="logo-art" viewBox="0 -20 1000 540" role="img" aria-label="Tiny Tarmac: The Harbour">
   <g transform="rotate(-3 500 250)">
@@ -25,6 +25,6 @@ export const LOGO = `<svg class="logo-art" viewBox="0 -20 1000 540" role="img" a
       <text x="92" y="190" font-size="156" fill="#ffbe3d" textLength="372" lengthAdjust="spacingAndGlyphs">TINY</text>
       <text x="58" y="364" font-size="216" fill="#fff" textLength="872" lengthAdjust="spacingAndGlyphs">TARMAC</text>
     </g>
-    <g transform="translate(562 26)">${truck(BAGS)}</g>
+    <g transform="translate(562 26)">${truck(CRATES)}</g>
     <text x="500" y="488" text-anchor="middle" ${FONT} font-size="38" fill="#fff" stroke="#26272d" stroke-width="14" stroke-linejoin="round" paint-order="stroke">Low tide, high speed.</text>
   </g></svg>`
