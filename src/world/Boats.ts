@@ -84,9 +84,9 @@ export function ketch() {
   body(b, 3.6, 11, 1.7, { side: NAVY, stripe: 0xa3392e, rail: WOOD, deck: 0xc79a62, sunk: 0.2 }, { y: -0.7 })
   b.taper(WHITE, 1.9, 0.7, 3.6, 1.7, 3.3, { y, z: -0.2 }).box(GLASS, 1.92, 0.24, 2.6, { y: y + 0.25, z: -0.2 }).box(WOOD, 1.5, 0.08, 1, { y: y + 0.7, z: -0.4 }).box(DARK, 1.7, 0.03, 1.8, { y: y + 0.02, z: -3.2 }).box(WOOD, 0.12, 0.12, 2.2, { y: y + 0.2, z: 5.9 })
   b.cylinder(0xd8a24a, 0.12, 9.5, { y, z: 1.2 }, 8, 0.07).cylinder(0xd8a24a, 0.1, 6, { y, z: -3.6 }, 8, 0.06)
-  const tan = 0xc4552e
-  sail(b, tan, [[1, 1.6], [-2.6, 1.8], [-1.6, 6.2], [1, 8.8]], { y, x: 0.05 }); sail(b, shade(tan, 1.15), [[1.5, 8.6], [6.3, 0.6], [1.9, 1]], { y, x: 0.05 }); sail(b, shade(tan, 0.9), [[-3.8, 1.4], [-6, 1.6], [-5.2, 4], [-3.8, 5.4]], { y, x: 0.05 })
-  b.box(0xd8a24a, 0.12, 0.12, 3.6, { y: y + 1.55, z: -0.7 })
+  const tan = 0xc4552e, out = 0.95 // the booms are let right out, so the sails show from above
+  sail(b, tan, [[-0.2, 1.6], [-3.8, 1.8], [-2.8, 6.2], [-0.2, 8.8]], { y, z: 1.2, ry: out }); sail(b, shade(tan, 1.15), [[0.3, 8.4], [5, 0.7], [0.7, 1]], { y, z: 1.2, ry: 0.16 }); sail(b, shade(tan, 0.9), [[-0.2, 1.4], [-2.4, 1.6], [-1.6, 4], [-0.2, 5.4]], { y, z: -3.6, ry: out })
+  b.box(0xd8a24a, 0.12, 0.12, 3.7, { x: -Math.sin(out) * 1.9, y: y + 1.55, z: 1.2 - Math.cos(out) * 1.9, ry: out })
   return b
 }
 /** Something small on a mooring, bow along +z: a rowing boat, a day boat or a yacht with its sails down. */

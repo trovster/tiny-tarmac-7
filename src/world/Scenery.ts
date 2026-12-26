@@ -50,7 +50,7 @@ export class Scenery {
       this.names = names.map(m => m.material); this.shine()
       this.root.add(...names,
         words('SLOW', paint, 2.6, 88.6, 118.3, quarter * 3), words('SLOW', paint, 2.6, 151.4, 121.7, quarter),
-        words('WET QUAY', '#cfd8da', 8, 115, 59.4, 0), words('WET QUAY', '#cfd8da', 8, 168, 144.2, 0),
+        words('WET QUAY', '#cfd8da', 8, 115, 59.4, 0), words('WET QUAY', '#cfd8da', 7, 171, 142.2, 0),
         words('SLIPWAY', paint, 6, 38.4, 150, quarter * 3), words('MIND THE EDGE', '#d8b04a', 9, 160, 114, 0), words('MIND THE EDGE', '#d8b04a', 9, 70, 111, 0), words('NO SWIMMING', '#d8b04a', 9, 142, 52, 0), words('NO PARKING', '#d8b04a', 6.4, 225, 160, 0),
         ...TRAWLERS.map((t, i) => words(t.name.toUpperCase(), paint, 6.6, i ? t.bay.x : t.bay.x + 6.6, i ? t.bay.z - 5.4 : t.bay.z, i ? 0 : quarter * 3)), words('LANDINGS', paint, 5, MARKET.bay.x - 9, MARKET.bay.z - 1.5, 0))
     })
@@ -175,7 +175,7 @@ class Gulls {
       const x = cx + Math.cos(g.a) * r, z = cz + Math.sin(g.a) * r * 0.8, y = g.y + (5.6 + i % 3 - g.y) * k + Math.sin(time * 0.7 + i) * 0.6
       const flap = Math.sin(time * 9 + i * 2) * (Math.sin(time * 0.5 + i) > 0 || k > 0.5 ? 1 : 0.15)
       this.q.setFromAxisAngle(UP, Math.atan2(-Math.sin(g.a) * g.v, Math.cos(g.a) * g.v))
-      this.mesh.setMatrixAt(i, this.m.compose(new Vector3(x, y, z), this.q, new Vector3(1.05, 0.5 + flap * 0.95, 1.05)))
+      this.mesh.setMatrixAt(i, this.m.compose(new Vector3(x, y, z), this.q, new Vector3(1.05, 0.6 + flap * 0.5, 1.05)))
       this.shadows.setMatrixAt(i, this.m.compose(new Vector3(x + 1.5, 0.16, z + 1), this.q, new Vector3(1, 1, 1)))
     })
     this.mesh.instanceMatrix.needsUpdate = this.shadows.instanceMatrix.needsUpdate = true
