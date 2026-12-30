@@ -93,6 +93,7 @@ export class Sound {
   /** A few falling cries. */
   private gull(level: number) { const f = 950 + Math.random() * 350; for (let i = 0; i < 2 + Math.random() * 3; i++) this.tone('sawtooth', f * 1.35, f * 0.85, 0.2, level, i * 0.27) }
   private tone(type: Wave, from: number, to: number, length: number, level: number, delay = 0) {
+    if (level <= 0) return // out of earshot: a ramp to nothing throws, which would drop the frame
     const t = this.ctx.currentTime + delay, o = this.ctx.createOscillator(), g = this.ctx.createGain()
     o.type = type; o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t + length)
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(level, t + 0.008); g.gain.setValueAtTime(level, t + Math.max(0.01, length * 0.35)); g.gain.exponentialRampToValueAtTime(0.0005, t + length)
