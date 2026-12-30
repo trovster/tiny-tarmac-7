@@ -6,7 +6,7 @@
 
 [![Play Tiny Tarmac: The Harbour](play-the-game.svg)](https://tiny-tarmac-harbour.games.trovster.com)
 <br>
-[Find out more](https://games.trovster.com/tiny-tarmac-harbour/)
+[Find out more](https://games.trovster.com/tiny-tarmac/harbour/)
 
 The truck from [Tiny Tarmac](https://github.com/trovster/tiny-tarmac) has gone to sea, or as near as it can get without going in. The trawlers are back, the market is open, and there are small boats waiting to be launched. Between you and them are wet quays, a swing bridge that opens when it feels like it, and a great many lobster pots. Stay dry if you can.
 
